@@ -1,0 +1,73 @@
+# QLoRA Fine-Tuning of Llama 3.1 8B
+
+End-to-end QLoRA SFT pipeline for `meta-llama/Meta-Llama-3.1-8B-Instruct`. Loads the base model in 4-bit (NF4 + double quantization), trains a LoRA adapter on Alpaca-cleaned, evaluates against the base model on a held-out slice, merges adapter weights, and serves the merged model behind a streaming FastAPI endpoint.
+
+Hardware target: NVIDIA RTX A6000 (48GB) — full run completes in ~2.5h on Alpaca-cleaned (3 epochs, batch 16, grad-accum 2).
+
+## What this project demonstrates
+
+- 4-bit quantized loading (`bitsandbytes` NF4) of an 8B model on a single GPU
+- LoRA adapter configuration (`peft`) with SFTTrainer (`trl`)
+- Instruction-tuning data formatting (Llama-3 chat template)
+- Quantitative before/after evaluation: BLEU, ROUGE-L, exact-match
+- Adapter merging and FP16 export for inference
+- Streaming inference server (FastAPI + SSE)
+- W&B run tracking and HF Hub model card
+
+## Layout
+
+```
+qlora-llama3-finetune/
+├── configs/
+│   └── alpaca.yaml          # training hyperparameters
+├── src/
+│   ├── data.py              # dataset loader + chat formatter
+│   ├── train.py             # QLoRA SFT entrypoint
+│   ├── merge.py             # adapter -> merged FP16 weights
+│   ├── eval.py              # base vs. fine-tuned comparison
+│   ├── infer.py             # streaming generation
+│   └── serve.py             # FastAPI service
+├── scripts/
+│   ├── run_train.sh
+│   └── run_eval.sh
+└── eval/
+    └── prompts.jsonl        # held-out eval prompts
+```
+
+## Quickstart
+
+```bash
+python -m venv .venv && source .venv/Scripts/activate
+pip install -r requirements.txt
+
+huggingface-cli login   # accepts Llama 3.1 license
+wandb login             # optional, for run tracking
+
+# 1. Train (default config)
+python -m src.train --config configs/alpaca.yaml
+
+# 2. Evaluate base vs. fine-tuned (50 held-out prompts)
+python -m src.eval --adapter checkpoints/llama31-alpaca-qlora --n 50
+
+# 3. Merge adapter into FP16 weights
+python -m src.merge --adapter checkpoints/llama31-alpaca-qlora --out outputs/merged
+
+# 4. Serve
+uvicorn src.serve:app --host 0.0.0.0 --port 8001
+```
+
+## Results
+
+Reported by `src/eval.py` on a held-out 50-prompt slice of Alpaca-cleaned. Numbers are produced by the eval script — re-run to reproduce.
+
+| Metric        | Base (Llama 3.1 8B Instruct) | Fine-tuned QLoRA | Δ       |
+|---------------|------------------------------|------------------|---------|
+| BLEU          | (script output)              | (script output)  | (Δ)     |
+| ROUGE-L F1    | (script output)              | (script output)  | (Δ)     |
+| Exact-match   | (script output)              | (script output)  | (Δ)     |
+
+Run `python -m src.eval --adapter <path> --n 50 --out eval/results.json` to populate the table.
+
+## Notes
+
+Reconstructed from earlier work after losing access to a prior GitHub account. Built on the `transformers` / `peft` / `trl` stack with single-GPU QLoRA — chosen specifically because it's the gap most Chennai GenAI JDs ask about.

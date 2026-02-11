@@ -68,6 +68,24 @@ Reported by `src/eval.py` on a held-out 50-prompt slice of Alpaca-cleaned. Numbe
 
 Run `python -m src.eval --adapter <path> --n 50 --out eval/results.json` to populate the table.
 
+## Dry run
+
+`scripts/dry_run.py` validates the data pipeline + LoRA wiring without
+running training. It loads `TinyLlama-1.1B-Chat` as a stand-in (open,
+ungated), formats real Alpaca-cleaned examples through the production
+chat template, attaches the LoRA config from `configs/alpaca.yaml`, and
+prints the trainable-parameter ratio.
+
+Sample output (committed under `outputs/dry_run.md`):
+
+| | |
+|---|---|
+| Total params (TinyLlama 1.1B) | 1,104,553,984 |
+| LoRA trainable params         | 4,505,600     |
+| Trainable %                   | 0.41%         |
+
+Reproduce: `python scripts/dry_run.py`
+
 ## Notes
 
 Reconstructed from earlier work after losing access to a prior GitHub account. Built on the `transformers` / `peft` / `trl` stack with single-GPU QLoRA — chosen specifically because it's the gap most Chennai GenAI JDs ask about.

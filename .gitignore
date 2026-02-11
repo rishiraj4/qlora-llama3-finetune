@@ -8,7 +8,8 @@ __pycache__/
 
 data/
 checkpoints/
-outputs/
+outputs/*
+!outputs/dry_run.md
 runs/
 wandb/
 *.bin

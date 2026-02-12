@@ -1,0 +1,150 @@
+{
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "train_steps": 200,
+  "loss_log": [
+    {
+      "step": 10,
+      "loss": 1.5009,
+      "epoch": 0.08
+    },
+    {
+      "step": 20,
+      "loss": 1.2789,
+      "epoch": 0.16
+    },
+    {
+      "step": 30,
+      "loss": 1.0913,
+      "epoch": 0.24
+    },
+    {
+      "step": 40,
+      "loss": 1.0455,
+      "epoch": 0.32
+    },
+    {
+      "step": 50,
+      "loss": 1.0055,
+      "epoch": 0.4
+    },
+    {
+      "step": 60,
+      "loss": 1.0308,
+      "epoch": 0.48
+    },
+    {
+      "step": 70,
+      "loss": 1.0016,
+      "epoch": 0.56
+    },
+    {
+      "step": 80,
+      "loss": 1.0082,
+      "epoch": 0.64
+    },
+    {
+      "step": 90,
+      "loss": 1.0276,
+      "epoch": 0.72
+    },
+    {
+      "step": 100,
+      "loss": 0.9853,
+      "epoch": 0.8
+    },
+    {
+      "step": 110,
+      "loss": 1.0257,
+      "epoch": 0.88
+    },
+    {
+      "step": 120,
+      "loss": 0.9984,
+      "epoch": 0.96
+    },
+    {
+      "step": 130,
+      "loss": 0.988,
+      "epoch": 1.04
+    },
+    {
+      "step": 140,
+      "loss": 0.9869,
+      "epoch": 1.12
+    },
+    {
+      "step": 150,
+      "loss": 0.9967,
+      "epoch": 1.2
+    },
+    {
+      "step": 160,
+      "loss": 0.9975,
+      "epoch": 1.28
+    },
+    {
+      "step": 170,
+      "loss": 1.0029,
+      "epoch": 1.36
+    },
+    {
+      "step": 180,
+      "loss": 0.9988,
+      "epoch": 1.44
+    },
+    {
+      "step": 190,
+      "loss": 0.9761,
+      "epoch": 1.52
+    },
+    {
+      "step": 200,
+      "loss": 0.9731,
+      "epoch": 1.6
+    }
+  ],
+  "samples": [
+    {
+      "prompt": "Rearrange the following sentence to make the sentence more interesting.\n\nShe left the party early",
+      "reference": "Early, she left the party.",
+      "base": "She left the party early and skipped the dance floor, leaving her friends to dance alone.",
+      "tuned": "She left the party early to go home.\n\nThis sentence is interesting because it shows that the speaker is leaving the party early, and it also shows that the speaker is going home. The sentence is short and easy to understand, making it a great choice for a conversation."
+    },
+    {
+      "prompt": "Let \n f(x) = {[ -x - 3 if x ≤ 1,; x/2 + 1 if x > 1. ].\nFind the sum of all values of x such that f(x) = 0.",
+      "reference": "We solve the equation f(x) = 0 on the domains x ≤ 1 and x > 1.\n\nIf x ≤ 1, then f(x) = -x - 3, so we want to solve -x - 3 = 0. The solution is x = -3, which satisfies x ≤ 1.\n\nIf x > 1, then f(x) = x/2 + 1, so we want to solve x/2 + 1 = 0. The solution is x = -2, but this value does not satisfy x > 1.\n\nTherefore, the only solution is x = -3.",
+      "base": "To find the sum of all values of x such that f(x) = 0, we need to find the value of x at which the function f(x) = 0.\n\nTo do this, we can use the derivative of the function f(x) at x = 0:\n\nf'(0) = 0\nf(0) = 0\n\nTherefore, the value of x at which f(x) = 0 is:\n\nx = 0\nf(0) = 0\n\nTherefore, the sum of all values of x such that f(x) = 0 is:\n\nsum = 0\n\nTherefore, the sum of all values of x such that f(x",
+      "tuned": "The sum of all values of x such that f(x) = 0 is 0. This is because the function f(x) is a constant function, meaning that its value is the same for all values of x. Therefore, the sum of all values of x for which f(x) = 0 is 0."
+    },
+    {
+      "prompt": "Compose a haiku poem about a summer day.",
+      "reference": "Warm breeze on my face\nEndless sun brings joy and peace\nSummer, please don't fade",
+      "base": "Summer's breeze\nBlows through the fields\nAmidst the sun's glow\nAmidst the laughter's roar\n\n(1-2-3)",
+      "tuned": "Summer's breeze, a gentle kiss\nAmidst the sun's warm embrace\nA day to remember, a day to cherish\nSummer's breeze, a gentle kiss.\n\nThe sun's rays, a warm embrace\nA day to remember, a day to cherish\nA day to soak in, a day to play\nSummer's breeze, a gentle kiss.\n\nThe sky's blue, a canvas painted\nA day to remember, a day to cherish\nA day to dream, a day to play\nSummer's breeze, a gentle kiss.\n\nThe trees' leaves, a rustling sound\nA day to remember, a day to"
+    },
+    {
+      "prompt": "What methods can be used to improve the accuracy of machine learning models?",
+      "reference": "Here are several methods to improve the accuracy of machine learning models:\n\n1. Gathering and cleaning more data: The more data the model is trained on, the more patterns it can recognize, and the better it can generalize to new data. It’s also important to clean the data to handle missing, inconsistent or duplicate information.\n\n2. Data preprocessing: Several preprocessing techniques like normalization, standardization, encoding, and feature selection can improve model accuracy by making the data more suitable for the learning algorithm.\n\n3. Selecting the right algorithm: Different algorithms are suited to different types of data and problems. Experimenting with various algorithms, including ensemble methods that combine several algorithms, can boost accuracy.\n\n4. Hyperparameter tuning: Hyperparameters are the fixed parameters that control the behavior of the learning algorithm. Tuning them can sometimes result in large improvements in accuracy.\n\n5. Regularization: Regularization is a technique to prevent overfitting by adding a penalty term to the loss function. It encourages the model to use all the input features in a more balanced way, thus resulting in better generalization on new data.\n\n6. Cross-validation: Cross-validation is a technique to evaluate how well the model generalizes on new, unseen data. By using cross-validation to help choose the best combination of preprocessing techniques, algorithms, and hyperparameters, it’s possible to increase model accuracy.",
+      "base": "1. Data Preprocessing: Data preprocessing involves cleaning, transforming, and normalizing the data to ensure it is in a consistent format and meets the requirements of the machine learning model.\n\n2. Feature Selection: Feature selection involves selecting the most relevant features from the dataset that are most important for the model to learn.\n\n3. Optimization: Optimization involves tuning the hyperparameters of the machine learning model to achieve the best performance.\n\n4. Regularization: Regularization involves adding a penalty term to the loss function to prevent overfitting.\n\n5. Ensemble Methods: Ensemble methods combine multiple models to improve the accuracy of the final model.\n\n6. Hyperparameter Tuning: Hyperparameter tuning",
+      "tuned": "There are several methods that can be used to improve the accuracy of machine learning models:\n\n1. Data Preprocessing: Data preprocessing involves cleaning, transforming, and normalizing the data to make it suitable for training the model. This can help to reduce the variance and improve the model's accuracy.\n\n2. Feature Selection: Feature selection involves selecting the most relevant features from the data to improve the model's accuracy. This can help to reduce the number of features in the model, making it more efficient and accurate.\n\n3. Regularization: Regularization involves adding a term to the cost function that penalizes the model for overfitting. This can help to prevent the model from overfitting to the training data and improve its"
+    },
+    {
+      "prompt": "Fill in the blanks to complete the sentence.\n\nGlobal warming can be reversed by reducing ________ and __________.",
+      "reference": "Global warming can be reversed by reducing greenhouse gas emissions and deforestation.",
+      "base": "Global warming can be ________ and __________ by reducing ________ and __________.",
+      "tuned": "Global warming can be reversed by reducing carbon emissions and increasing the use of renewable energy sources."
+    }
+  ]
+}

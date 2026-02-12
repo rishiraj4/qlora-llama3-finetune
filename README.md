@@ -68,6 +68,29 @@ Reported by `src/eval.py` on a held-out 50-prompt slice of Alpaca-cleaned. Numbe
 
 Run `python -m src.eval --adapter <path> --n 50 --out eval/results.json` to populate the table.
 
+## Real local run (RTX A4000, 16GB)
+
+`scripts/run_local.py` runs the full QLoRA pipeline on TinyLlama-1.1B-Chat
+(open, ungated) — same code path as the production Llama-3.1-8B config,
+just smaller for a 16GB card.
+
+| | |
+|---|---|
+| Base model | TinyLlama-1.1B-Chat-v1.0 (4-bit NF4 + double-quant) |
+| LoRA       | r=8, alpha=16, targets q_proj/k_proj/v_proj/o_proj |
+| Optimizer  | paged_adamw_8bit, lr=2e-4, cosine, warmup 5% |
+| Steps      | 200 (effective batch 16) |
+| Wall time  | **~14 min** on RTX A4000 |
+| Loss       | **1.5009 → 0.9731** (35.2% reduction) |
+
+Adapter (9 MB) committed at `checkpoints/tinyllama-alpaca-qlora/`. Full
+loss curve and 5 before/after generation samples in `outputs/local_run.md`.
+
+```bash
+USE_TF=0 WANDB_DISABLED=true python scripts/run_local.py
+USE_TF=0 WANDB_DISABLED=true python scripts/eval_local.py
+```
+
 ## Dry run
 
 `scripts/dry_run.py` validates the data pipeline + LoRA wiring without

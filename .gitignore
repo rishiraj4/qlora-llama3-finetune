@@ -19,6 +19,7 @@ wandb/
 *.bin
 *.safetensors
 *.pt
+!checkpoints/tinyllama-alpaca-qlora/adapter_model.safetensors
 
 .env
 .env.local
